@@ -8,13 +8,6 @@ interface ToolCardProps {
 
 const ToolCard: React.FC<ToolCardProps> = ({ tool, onStart }) => {
     const isCore = tool.id === 'complex-sentence';
-    const isStandalone = Boolean(tool.externalLink);
-    const sourceLabel = isCore ? '核心工具' : isStandalone ? '独立应用' : 'Coze';
-    const metaColorClass = isCore
-        ? 'text-light-primary font-semibold'
-        : isStandalone
-            ? 'text-light-on-surface-variant'
-            : 'text-light-secondary';
 
     return (
         <button
@@ -24,8 +17,12 @@ const ToolCard: React.FC<ToolCardProps> = ({ tool, onStart }) => {
         >
             <div className="flex flex-col gap-1.5 w-full">
                 <div className="flex items-center justify-between gap-2">
-                    <span className={`font-mono text-[12px] tracking-[0.2px] ${metaColorClass}`}>
-                        {tool.category} · {sourceLabel}
+                    <span
+                        className={`font-label text-[12px] tracking-[0.2px] ${
+                            isCore ? 'text-light-primary font-semibold' : 'text-light-secondary font-medium'
+                        }`}
+                    >
+                        {tool.category}
                     </span>
                     <span
                         className="material-symbols-outlined text-[16px] text-light-on-surface-variant group-hover:text-light-primary group-hover:translate-x-0.5 transition-all"

@@ -102,8 +102,7 @@ export const TOOLS: Tool[] = [
         reviewCount: 42,
         tags: ['句式拆解', '篇章伴读', '独立应用'],
         systemInstruction: '',
-        cozeBotId: '7478135983478226994',
-        cozeStoreUrl: 'https://reading.aiforeng.com/',
+        externalLink: 'https://reading.aiforeng.com/',
     },
     {
         id: 'vocab-buddy',
