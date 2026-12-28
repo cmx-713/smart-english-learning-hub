@@ -89,8 +89,8 @@ export const TOOLS: Tool[] = [
     },
     {
         id: 'complex-sentence',
-        title: '英语长难句解析',
-        description: '拆解复杂英语句式结构，逐层分析从句、修饰成分与逻辑关系，攻克阅读理解难关。',
+        title: '英语精读助手',
+        description: '支持长难句分层拆解、篇章多格式导入伴读、高阶词与短语搭配标注及理解自测。',
         icon: 'account_tree',
         iconBg: 'bg-teal-50',
         iconColor: 'text-teal-500',
@@ -100,10 +100,10 @@ export const TOOLS: Tool[] = [
         categoryColor: 'bg-indigo-100 text-indigo-600',
         rating: 4.8,
         reviewCount: 42,
-        tags: ['句式拆解', '成分分析', 'Coze'],
+        tags: ['句式拆解', '篇章伴读', '独立应用'],
         systemInstruction: '',
         cozeBotId: '7478135983478226994',
-        cozeStoreUrl: 'https://www.coze.cn/store/agent/7478153626373046335',
+        cozeStoreUrl: 'https://reading.aiforeng.com/',
     },
     {
         id: 'vocab-buddy',
