@@ -11,77 +11,85 @@ interface NavbarProps {
 const Navbar: React.FC<NavbarProps> = ({ onOpenAuth, user, onLogout, onOpenContact, onOpenAdmin }) => {
     const isAdmin = user?.user_metadata?.role === 'admin';
     return (
-        <header className="sticky top-0 z-50 bg-white/90 dark:bg-slate-900/90 backdrop-blur-sm border-b border-slate-200 dark:border-slate-800">
-            <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                <div className="flex justify-between h-16 items-center">
-                    {/* Logo */}
-                    <div className="flex items-center gap-3">
-                        <div className="bg-primary/10 p-2 rounded-lg">
-                            <span className="material-icons-round text-primary text-2xl">school</span>
-                        </div>
-                        <span className="text-lg font-bold text-slate-900 dark:text-white tracking-tight">智学英语 Hub</span>
-                    </div>
+        <header className="sticky top-0 z-40 h-14 px-5 sm:px-8 border-b border-light-outline-variant bg-light-surface/95 backdrop-blur-sm flex items-center justify-between gap-4 shrink-0">
+            {/* Left Brand */}
+            <div className="flex items-center gap-2">
+                <span className="w-6 h-6 rounded bg-light-primary text-light-on-primary inline-flex items-center justify-center font-headline text-[13px] font-semibold">
+                    智
+                </span>
+                <span className="font-headline text-[18px] font-semibold tracking-tight text-light-on-surface">
+                    智学英语
+                </span>
+                <span className="font-mono text-[12px] font-medium text-light-on-surface-variant">
+                    Hub
+                </span>
+            </div>
 
-                    {/* Actions & Auth */}
-                    <div className="flex items-center gap-3">
-                        {/* Admin Dashboard Button */}
-                        {isAdmin && (
-                            <button
-                                onClick={onOpenAdmin}
-                                className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-primary bg-primary/10 hover:bg-primary/20 rounded-lg transition-colors"
-                            >
-                                <span className="material-icons-round text-[16px]">analytics</span>
-                                数据统计
-                            </button>
-                        )}
-
-                        {/* Contact Button */}
+            {/* Right Toolbar & Auth */}
+            <div className="flex items-center gap-4 sm:gap-6">
+                <nav aria-label="顶部工具栏" className="flex items-center gap-4">
+                    {isAdmin && (
                         <button
-                            onClick={onOpenContact}
-                            className="hidden sm:flex items-center gap-1.5 px-3 py-1.5 text-sm font-semibold text-slate-500 hover:text-slate-700 dark:text-slate-400 dark:hover:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 rounded-lg transition-colors"
+                            type="button"
+                            onClick={onOpenAdmin}
+                            className="hidden sm:inline-flex items-center gap-1 font-label text-[12px] font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors cursor-pointer"
                         >
-                            <span className="material-icons-round text-[16px]">support_agent</span>
-                            联系老师
+                            <span className="material-symbols-outlined text-[16px]" aria-hidden="true">bar_chart</span>
+                            <span>数据统计</span>
                         </button>
+                    )}
 
-                        {user ? (
-                            <div className="flex items-center gap-3">
-                                <div className="hidden sm:flex flex-col items-end">
-                                    <span className="text-sm font-semibold text-slate-900 dark:text-white">
-                                        {user.user_metadata?.full_name || 'Student'}
-                                    </span>
-                                    <span className="text-xs text-slate-400">
-                                        {user.user_metadata?.student_id || user.email}
-                                    </span>
-                                </div>
-                                <button
-                                    onClick={onLogout}
-                                    className="px-4 py-1.5 text-sm font-semibold text-slate-500 dark:text-slate-400 border border-slate-200 dark:border-slate-700 rounded-lg hover:bg-slate-50 dark:hover:bg-slate-800 transition-colors"
-                                >
-                                    退出
-                                </button>
-                                <div className="h-8 w-8 bg-primary rounded-full flex items-center justify-center text-white font-bold text-sm">
-                                    {(user.user_metadata?.full_name?.[0] || 'U').toUpperCase()}
-                                </div>
-                            </div>
-                        ) : (
-                            <>
-                                <button
-                                    onClick={() => onOpenAuth('login')}
-                                    className="hidden sm:block px-4 py-1.5 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-primary transition-colors"
-                                >
-                                    登录
-                                </button>
-                                <button
-                                    onClick={() => onOpenAuth('register')}
-                                    className="px-5 py-2 text-sm font-bold text-white bg-primary hover:bg-primary-dark rounded-lg transition-colors"
-                                >
-                                    注册
-                                </button>
-                            </>
-                        )}
+                    <button
+                        type="button"
+                        onClick={onOpenContact}
+                        className="hidden sm:inline-flex items-center gap-1 font-label text-[12px] font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors cursor-pointer"
+                    >
+                        <span className="material-symbols-outlined text-[16px]" aria-hidden="true">support_agent</span>
+                        <span>联系老师</span>
+                    </button>
+                </nav>
+
+                <div className="hidden sm:block h-4 w-px bg-light-outline-variant" aria-hidden="true" />
+
+                {user ? (
+                    <div className="flex items-center gap-2.5">
+                        <span className="w-7 h-7 rounded-full bg-light-primary text-light-on-primary inline-flex items-center justify-center font-label text-[12px] font-medium">
+                            {(user.user_metadata?.full_name?.[0] || 'U').toUpperCase()}
+                        </span>
+                        <div className="hidden sm:flex flex-col">
+                            <span className="font-label text-[12px] font-medium text-light-on-surface leading-none">
+                                {user.user_metadata?.full_name || '同学'}
+                            </span>
+                            <span className="font-mono text-[11px] text-light-on-surface-variant leading-none mt-1">
+                                {user.user_metadata?.student_id || user.email}
+                            </span>
+                        </div>
+                        <button
+                            type="button"
+                            onClick={onLogout}
+                            className="ml-1 px-2.5 py-1 rounded border border-light-outline-variant bg-light-surface-container-lowest hover:bg-light-surface-container font-label text-[12px] font-medium text-light-on-surface-variant hover:text-light-on-surface transition-colors cursor-pointer"
+                        >
+                            退出
+                        </button>
                     </div>
-                </div>
+                ) : (
+                    <div className="flex items-center gap-2">
+                        <button
+                            type="button"
+                            onClick={() => onOpenAuth('login')}
+                            className="px-3 py-1.5 font-label text-[12px] font-medium text-light-on-surface-variant hover:text-light-primary transition-colors cursor-pointer"
+                        >
+                            登录
+                        </button>
+                        <button
+                            type="button"
+                            onClick={() => onOpenAuth('register')}
+                            className="px-3.5 py-1.5 rounded bg-light-primary hover:bg-light-primary-container text-light-on-primary font-label text-[12px] font-medium transition-colors cursor-pointer"
+                        >
+                            注册
+                        </button>
+                    </div>
+                )}
             </div>
         </header>
     );

@@ -1,37 +1,81 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="zh-CN">
 
 <head>
     <meta charset="utf-8" />
     <meta content="width=device-width, initial-scale=1.0" name="viewport" />
-    <title>Smart Learning English Hub</title>
+    <title>智学英语 Hub</title>
     <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700&amp;display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
     <link href="https://fonts.googleapis.com/icon?family=Material+Icons+Round" rel="stylesheet" />
-    <link
-        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
-        rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
     <script>
         tailwind.config = {
             darkMode: "class",
             theme: {
                 extend: {
                     colors: {
-                        "primary": "#0d9488",
-                        "primary-dark": "#0f766e",
-                        "primary-light": "#ccfbf1",
-                        "background-light": "#f4f7f6",
-                        "background-dark": "#0f1a18",
+                        "primary": "#002046",
+                        "primary-dark": "#1B365D",
+                        "primary-light": "#E6ECF5",
+                        "background-light": "#F9F9FF",
+                        "background-dark": "#10131A",
+                        "light-primary": "#002046",
+                        "light-on-primary": "#FFFFFF",
+                        "light-primary-container": "#1B365D",
+                        "light-on-primary-container": "#87A0CD",
+                        "light-secondary": "#3B6662",
+                        "light-on-secondary": "#FFFFFF",
+                        "light-secondary-container": "#BBE9E3",
+                        "light-on-secondary-container": "#3F6A66",
+                        "light-background": "#F9F9FF",
+                        "light-on-background": "#181C22",
+                        "light-surface": "#F9F9FF",
+                        "light-surface-container-lowest": "#FFFFFF",
+                        "light-surface-container-low": "#F1F3FC",
+                        "light-surface-container": "#EBEDF7",
+                        "light-surface-container-high": "#E6E8F1",
+                        "light-on-surface": "#181C22",
+                        "light-on-surface-variant": "#44474E",
+                        "light-outline": "#74777F",
+                        "light-outline-variant": "#C4C6CF",
                     },
                     fontFamily: {
-                        "display": ["Lexend", "sans-serif"]
+                        "display": ['"Lora"', '"DM Sans"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+                        "headline": ['"Lora"', '"DM Sans"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+                        "title": ['"DM Sans"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+                        "body": ['"DM Sans"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+                        "label": ['"DM Sans"', '"PingFang SC"', '"Microsoft YaHei"', 'sans-serif'],
+                        "mono": ['"JetBrains Mono"', 'ui-monospace', 'monospace'],
                     },
-                    borderRadius: { "DEFAULT": "0.5rem", "lg": "0.75rem", "xl": "1rem", "2xl": "1.25rem", "full": "9999px" },
+                    borderRadius: {
+                        "sm": "4px",
+                        "DEFAULT": "8px",
+                        "md": "10px",
+                        "lg": "12px",
+                        "xl": "16px",
+                        "2xl": "1.25rem",
+                        "full": "9999px",
+                    },
                 },
             },
         }
     </script>
+    <style>
+        .material-symbols-outlined {
+            display: inline-block;
+            width: 1em;
+            height: 1em;
+            line-height: 1 !important;
+            box-sizing: content-box;
+            overflow: hidden;
+            white-space: nowrap;
+            direction: ltr;
+            vertical-align: middle;
+        }
+    </style>
     <script type="importmap">
 {
   "imports": {
@@ -46,8 +90,7 @@
     <link rel="stylesheet" href="/index.css">
 </head>
 
-<body
-    class="bg-background-light dark:bg-background-dark font-display text-slate-800 dark:text-slate-100 antialiased selection:bg-primary/20 selection:text-primary">
+<body class="bg-light-surface font-body text-light-on-surface antialiased selection:bg-light-primary/15 selection:text-light-primary">
     <div id="root"></div>
     <script src="https://lf-cdn.coze.cn/obj/unpkg/flow-platform/chat-app-sdk/1.2.0-beta.19/libs/cn/index.js"></script>
     <script type="module" src="/index.tsx"></script>
